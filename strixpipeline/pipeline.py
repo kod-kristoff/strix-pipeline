@@ -1,24 +1,24 @@
+import datetime
 import json
+import logging
+import multiprocessing
+import os
 import sys
 import time
 from concurrent import futures
-import multiprocessing
-
-import elasticsearch
-import elasticsearch.helpers
-import elasticsearch.exceptions
-from elasticsearch import serializer, exceptions
 from pathlib import Path
 
+import elasticsearch
+import elasticsearch.exceptions
+import elasticsearch.helpers
+import orjson
+from elasticsearch import exceptions, serializer
+
+import strixpipeline.createindex as create_index_strix
+import strixpipeline.insertdata as insert_data_strix
+import strixpipeline.runhistory
 from strixpipeline import xmlparser
 from strixpipeline.config import config
-import strixpipeline.insertdata as insert_data_strix
-import strixpipeline.createindex as create_index_strix
-import strixpipeline.runhistory
-import logging
-import datetime
-import os
-import orjson
 
 
 class ORJSONSerializer(serializer.JSONSerializer):
@@ -29,7 +29,7 @@ class ORJSONSerializer(serializer.JSONSerializer):
         if not isinstance(data, (dict, list)):
             raise exceptions.SerializationError(f"Cannot serialize {type(data)}. Must be dict or list.")
         try:
-            return orjson.dumps(data).decode("utf-8")
+            return orjson.dumps(data)
         except Exception as e:
             raise exceptions.SerializationError(f"Orjson serialization error: {e}")
 
