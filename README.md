@@ -6,14 +6,10 @@ Strix uses virtuals envs for python version and virtual environment management. 
 
 1. `uv sync --dev`
 2. `cd ..`
-3. `git clone git@github.com:spraakbanken/strix-config-reader.git`
-4. `cd strix-config-reader`
-5. `git checkout v2.0`
-6. `cd ..`
-7. `git clone git@github.com:spraakbanken/strix-settings-sb.git`
-8. cd strix-pipeline
-9. Update `settings_dir` in `config.yaml`
-10. pip install -e ../strix-config-configurer
+3. `git clone git@github.com:spraakbanken/strix-settings-sb.git`
+4. cd strix-pipeline
+5. Update `settings_dir` in `config.yaml`
+6. pip install -e ../strix-config-configurer
 
 ## Configuration
 
@@ -22,7 +18,7 @@ default, but it is also possible to run script with `--config path/to/config.yam
 
 Make sure that the text and settings directories are properly configured:
 
-```
+```yaml
 texts_dir: /home/strix/texts
 settings_dir: /home/strix/settings
 ```
