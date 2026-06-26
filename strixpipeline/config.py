@@ -1,7 +1,8 @@
-import yaml
-import sys
-import os
 import logging
+import os
+import sys
+
+import yaml
 
 
 class StrixConfig:
@@ -18,6 +19,13 @@ class StrixConfig:
         self.config = yaml.safe_load(file)
         self.set_defaults()
         self.create_corpus_config()
+        print(f"\n{self.config!r}")
+        print(f"\n{self.config['corpusconf']._all_config_files=}")
+        print(f"\n{self.config['corpusconf']._type_info=}")
+        print(f"\n{self.config['corpusconf']._modes=}")
+        print(f"\n{self.config['corpusconf']._struct_elems=}")
+        print(f"\n{self.config['corpusconf']._word_attributes=}")
+        print(f"\n{self.config['corpusconf']._struct_attributes=}")
 
     def __getattr__(self, item):
         try:

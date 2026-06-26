@@ -9,7 +9,6 @@ Strix uses virtuals envs for python version and virtual environment management. 
 3. `git clone git@github.com:spraakbanken/strix-settings-sb.git`
 4. cd strix-pipeline
 5. Update `settings_dir` in `config.yaml`
-6. pip install -e ../strix-config-configurer
 
 ## Configuration
 

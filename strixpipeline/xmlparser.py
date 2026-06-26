@@ -1,13 +1,15 @@
 import re
+import typing as t
 import xml.etree.cElementTree as etree
-import strixpipeline.mappingutil as mappingutil
 from collections import Counter
+
+import strixpipeline.mappingutil as mappingutil
 
 
 def parse_pipeline_xml(
-    file_name,
-    split_document,
-    word_annotations,
+    file_name: str,
+    split_document: str,
+    word_annotations: dict[str, t.Any],
     struct_annotations=(),
     token_count_id=False,
     text_attributes=None,
@@ -56,16 +58,16 @@ def parse_properties(annotation, in_value):
 class StrixParser:
     def __init__(
         self,
-        split_document,
-        word_annotations,
+        split_document: str,
+        word_annotations: dict[str, t.Any],
         struct_annotations,
         token_count_id,
-        text_attributes,
+        text_attributes: dict,
         process_token,
         add_most_common_words,
         save_whitespace_per_token,
         pos_index_attributes,
-        text_tags,
+        text_tags: list,
     ):
         # input
         self.split_document = split_document
@@ -103,7 +105,8 @@ class StrixParser:
     def get_result(self):
         return self.current_parts
 
-    def handle_starttag(self, tag, attrs):
+    def handle_starttag(self, tag: str, attrs: dict[str, str]) -> None:
+        print(f"xmlparser starttag {attrs=}")
         if self.text_attributes and tag in self.text_tags:
             if not self.start_tag:
                 self.start_tag = tag
@@ -191,7 +194,7 @@ class StrixParser:
 
                 self.current_word_annotations[annotation_name] = a_value
 
-    def handle_endtag(self, tag):
+    def handle_endtag(self, tag: str) -> None:
         if tag == self.split_document:
             current_part = {}
             if self.text_attributes:
@@ -406,7 +409,7 @@ class StrixParser:
             self.in_word = False
             self.current_word_content = ""
 
-    def handle_data(self, data, tag_value):
+    def handle_data(self, data: str, tag_value: str) -> None:
         if self.in_word:
             self.current_word_content += data.strip()
         else:

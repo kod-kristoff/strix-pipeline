@@ -5,6 +5,7 @@ import multiprocessing
 import os
 import sys
 import time
+import typing as t
 from concurrent import futures
 from pathlib import Path
 
@@ -81,8 +82,9 @@ def partition_tasks(task_queue, num_tasks):
         yield (current_tasks, current_size, work_size_accu)
 
 
-def process_task(insert_data, size, process_args):
+def process_task(insert_data: insert_data_strix.InsertData, size, process_args: tuple[str, str, dict[str, t.Any]]):
     _task_id = process_args[1]
+    _logger.debug("Processing id: %s", _task_id)
 
     try:
         (tasks, delta_t) = insert_data.process(*process_args)
@@ -100,7 +102,7 @@ def process_task(insert_data, size, process_args):
         _logger.exception(e)
         sys.exit()
 
-    _logger.info("Processed id: %s, took %0.1fs" % (_task_id, delta_t))
+    _logger.info("Processed id: %s, took %0.1fs", _task_id, delta_t)
 
 
 def process_corpus(index):
@@ -108,14 +110,16 @@ def process_corpus(index):
     insert_data = insert_data_strix.InsertData(index)
     task_data, tot_size = insert_data.prepare_urls()
 
-    with futures.ProcessPoolExecutor(max_workers=min(multiprocessing.cpu_count(), 16)) as executor:
+    max_workers = min(multiprocessing.cpu_count(), 16)
+    _logger.info("Creating ProcessPoolExecutor with max_workers=%d", max_workers)
+    with futures.ProcessPoolExecutor(max_workers=max_workers) as executor:
         assert len(task_data)
-        _logger.info("Scheduling %s tasks..." % len(task_data))
+        _logger.info("Scheduling %s tasks...", len(task_data))
         for task_type, task_id, size, task in task_data:
             task_args = (task_type, task_id, task)
             executor.submit(process_task, insert_data, size, task_args)
 
-    _logger.info(index + " pipeline complete, took %i min and %i sec. " % divmod(time.time() - t, 60))
+    _logger.info("%s pipeline complete, took %i min and %i sec. ", index, *divmod(time.time() - t, 60))
 
 
 def do_run(index):

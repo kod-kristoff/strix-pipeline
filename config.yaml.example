@@ -15,5 +15,6 @@ number_of_replicas: 0
 terms_number_of_shards: 1
 terms_number_of_replicas: 0
 
-# log settings
-# log_level: INFO # choose between DEBUG, INFO, WARN, ERROR
+## log settings
+## choose between DEBUG, INFO, WARN, ERROR
+# log_level: INFO
